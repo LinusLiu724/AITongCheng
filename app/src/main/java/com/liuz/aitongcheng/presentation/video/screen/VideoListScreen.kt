@@ -68,7 +68,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun VideoListScreen(
     onNavigateToPlayer: (String) -> Unit,
-    viewModel: VideoListViewModel = viewModel(factory = VideoListViewModel.Factory)
+    viewModel: VideoListViewModel = viewModel(factory = VideoListViewModel.createFactory(LocalContext.current))
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }

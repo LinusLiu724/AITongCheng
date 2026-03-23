@@ -60,7 +60,7 @@ import kotlinx.coroutines.withContext
 fun VideoPlayerScreen(
     videoId: String,
     onNavigateBack: () -> Unit,
-    viewModel: VideoPlayerViewModel = viewModel(factory = VideoPlayerViewModel.Factory)
+    viewModel: VideoPlayerViewModel = viewModel(factory = VideoPlayerViewModel.createFactory(LocalContext.current))
 ) {
     val context = LocalContext.current
     val activity = context as? Activity

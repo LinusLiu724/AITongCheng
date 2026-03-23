@@ -1,5 +1,6 @@
 package com.liuz.aitongcheng.presentation.video.viewmodel
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -174,10 +175,12 @@ class VideoListViewModel(
      * ViewModel Factory
      */
     companion object {
-        val Factory: ViewModelProvider.Factory = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return VideoListViewModel(VideoRepositoryImpl()) as T
+        fun createFactory(context: Context): ViewModelProvider.Factory {
+            return object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    return VideoListViewModel(VideoRepositoryImpl(context.applicationContext)) as T
+                }
             }
         }
     }
